@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package example;
+
+option java_multiple_files = true;
+option java_package = "org.example";
+option java_outer_classname = "CpfValidatorProto";
+
+service Communicator {
+  rpc CpfCommunication (CpfRequest) returns (CpfResponse) {}
+}
+
+message CpfRequest {
+  string cpf = 1;
+}
+
+message CpfResponse {
+  string cpf = 1;
+  bool valid = 2;
+}
